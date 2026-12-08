@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEDIG · Human Trajectory Prediction | NeuraVision Research Lab</title>
+  <meta name="description" content="MEDIG models how people influence one another through motion. Explore the ACCV 2026 oral paper, its interaction graphs, and trajectory prediction results.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="citation_title" content="Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory Prediction">
+  <meta name="citation_author" content="Shebly, Amirreza M.">
+  <meta name="citation_author" content="Sarhangzadeh, Mohammad">
+  <meta name="citation_author" content="Oner, Doruk">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Asian Conference on Computer Vision">
+  <link rel="icon" href="assets/favicon-32x32.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/jura-brand.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter-variable.woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('nv-theme');
+      document.documentElement.dataset.theme = mode === 'dark' ? 'dark' : 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to paper</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6 8.6 8.6 0 1 0 20.4 14.2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="4" cy="17" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="20" cy="15" r="2"/><path d="m5 15 6-8m2 0 6 6M6 17l12-2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  </svg>
+
+
+<header class="topbar"><div class="wide topbar-inner">
+  <a class="project-brand" href="#top" aria-label="Back to top"><img class="light-mark" src="assets/mark-gradient.png" width="30" height="30" alt=""><img class="dark-mark" src="assets/mark-white.png" width="30" height="30" alt=""></a>
+  <nav aria-label="On this page"><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#citation">BibTeX</a></nav>
+  <button id="theme" type="button" aria-label="Toggle dark theme" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+</div></header>
+<main>
+<section class="hero" id="overview"><div class="wide">
+  <h1><span>Direction-Aware Kinematics-Conditioned</span> <span>Graph Hypernetwork for</span> <span>Human Trajectory Prediction</span></h1>
+  <p class="authors"><a href="https://neuravisionlab.com/amirreza-m-shebly.html">Amirreza M. Shebly</a>, <a href="https://neuravisionlab.com/mohammad-sarhangzadeh.html">Mohammad Sarhangzadeh</a>, <a href="https://neuravisionlab.com/doruk-oner.html">Doruk Oner</a></p>
+  <p class="affiliations">NeuraVision Lab, Department of Computer Engineering, Bilkent University</p>
+  <p class="venue">Asian Conference on Computer Vision · ACCV 2026 <span class="oral">Oral presentation</span></p>
+  <div class="logo-row"><a href="https://w3.bilkent.edu.tr/bilkent/" aria-label="Bilkent University"><img class="bilkent" src="assets/bilkent-crest.svg" width="67" height="67" alt=""></a>
+  <a class="lab-logo" href="https://neuravisionlab.com/" aria-label="NeuraVision Research Lab"><img class="light-mark" src="assets/mark-gradient.png" width="52" height="52" alt=""><img class="dark-mark" src="assets/mark-white.png" width="52" height="52" alt=""><span>NeuraVision<small>Research Lab</small></span></a>
+  <a href="https://accv2026.org/" aria-label="ACCV 2026"><img class="accv" src="assets/accv-2026.webp" width="154" height="37" alt=""></a></div>
+  <div class="resource-links"><a href="https://arxiv.org/abs/2611.41838"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a><a href="files/supplement.pdf"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg>Supplement</a><a href="#citation"><span aria-hidden="true">{ }</span>BibTeX</a><a href="mailto:amirreza@bilkent.edu.tr"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a></div>
+</div></section>
+<section class="section teaser" id="influence" aria-labelledby="influence-title"><div class="container">
+<h2 id="influence-title">Who influences whom?</h2>
+<figure class="motion-illustration" aria-labelledby="motion-title">
+  <h3 id="motion-title">Proximity does not imply interaction</h3>
+  <div class="motion-pair">
+    <div>
+      <p>Moving toward each other</p>
+      <img src="assets/approaching.webp" width="960" height="240" alt="Two pedestrians are 2 m apart. Their velocity arrows point inward, so the distance between them is decreasing.">
+    </div>
+    <div>
+      <p>Moving away from each other</p>
+      <img src="assets/moving-apart.webp" width="960" height="240" alt="The same pedestrians are still 2 m apart. Both velocity arrows reverse, so the distance between them is increasing.">
+    </div>
+  </div>
+  <figcaption>Both pairs start 2 m apart. MEDIG uses approach rate, heading, and time to closest approach to build a sparse graph. Each retained edge connects a pedestrian to a neighbor whose motion is likely to influence their path.</figcaption>
+</figure>
+<div class="deck compact" data-deck><div class="deck-controls" hidden><div class="tab-list" aria-label="Scene"><button type="button" id="topology-tab-1" aria-controls="topology-panel-1">Crowded scene</button><button type="button" id="topology-tab-2" aria-controls="topology-panel-2">Sparse scene</button></div></div>
+<div class="deck-panel" id="topology-panel-1"><div class="pair"><div><h3>Fully connected graph</h3><a class="zoom" href="assets/crowd_full.webp" title="View full-size graph"><img src="assets/crowd_full.webp" alt="All pedestrians are joined by orange lines." width="1043" height="900" loading="eager"></a></div><div><h3>Our graph (MEDIG)</h3><a class="zoom" href="assets/crowd_medig.webp" title="View full-size graph"><img src="assets/crowd_medig.webp" alt="Directional edges join selected neighbors, colored by front, side and back roles." width="1200" height="860" loading="eager"></a></div></div>
+<p class="graph-caption">Each blue dot is a pedestrian. In the dense graph, the small group on the right has links to everyone across the scene. MEDIG retains links within that group and drops its long connections to the larger crowd.</p></div>
+<div class="deck-panel" id="topology-panel-2"><div class="pair"><div><h3>Fully connected graph</h3><a class="zoom" href="assets/sparse_full_2.webp" title="View full-size graph"><img src="assets/sparse_full_2.webp" alt="All pedestrians are joined by orange lines." width="1192" height="483" loading="lazy"></a></div><div><h3>Our graph (MEDIG)</h3><a class="zoom" href="assets/sparse_medig_2.webp" title="View full-size graph"><img src="assets/sparse_medig_2.webp" alt="Directional edges join selected neighbors, colored by front, side and back roles." width="1200" height="401" loading="lazy"></a></div></div>
+<p class="graph-caption">In this quieter scene, three pedestrians form a triangle of active links near the center. The pedestrian at the far right has no active link in MEDIG, even though the dense graph connects that person to everyone.</p></div></div>
+
+</div></section>
+<section class="section abstract" id="abstract"><div class="text-container"><h2>Abstract</h2><div><p>Accurate human trajectory prediction requires modeling not only where pedestrians are, but also how they are moving relative to one another. Existing graph-based methods often rely on geometric proximity or learned attention, which can produce interaction structures weakly tied to physical motion cues.</p>
+        <p>We propose a kinematics-conditioned graph hypernetwork for trajectory prediction, where inter-agent messages are generated from relative motion features such as velocity, alignment, directionality, and time-to-closest-approach. This allows the model to capture anisotropic and context-dependent interactions while maintaining sparse, motion-grounded connectivity.</p>
+        <p>The proposed framework supports both deterministic and probabilistic prediction and reduces unnecessary message passing without sacrificing accuracy. Experiments on widely used trajectory prediction benchmarks show that our approach improves over representative graph-based baselines and remains competitive with stronger recent attention- and transformer-style models, while offering stable sparsification and lower computational overhead. Code will be made publicly available.</p></div></div></section>
+<section class="section " id="method"><div class="container"><header class="section-head"><h2>From observed paths to future positions</h2></header>
+<p class="lead">The model builds a directed graph from observed motion, encodes each pedestrian’s recent trajectory, and passes messages between selected neighbors. A decoder uses the updated representation to predict future positions.</p><figure class="plate"><a class="zoom" href="assets/architecture.webp" title="View full-size figure"><img src="assets/architecture.webp" alt="Architecture diagram following observed paths through graph construction, multi-scale temporal encoding, FiLM modulation and directional message aggregation." width="2000" height="702" loading="lazy"></a><figcaption>The upper branch pools scene context. The lower branch carries pairwise motion cues into the hypernetwork. Both inform the messages used to predict future positions.</figcaption></figure>
+<h3>Constructing the interaction graph</h3>
+<p>The Momentum-Enhanced Dynamic Interaction Graph (MEDIG) gives each agent a node. A directed edge from a neighbor to the target means that the neighbor can influence the target’s forecast. The score combines five measurements.</p>
+<dl class="cues"><div><dt>Approach rate</dt><dd>How quickly is the distance between the two agents closing?</dd></div><div><dt>Time to closest approach</dt><dd>When will the agents come closest if their relative velocity holds? An imminent encounter receives a larger inverse-time score.</dd></div><div><dt>Motion alignment</dt><dd>Smoothed headings distinguish agents moving together from those heading in opposite directions.</dd></div><div><dt>Distance</dt><dd>A Gaussian weight reduces the contribution of distant neighbors.</dd></div><div><dt>Relative bearing</dt><dd>A forward-facing term gives additional weight to neighbors ahead of the target.</dd></div></dl>
+<h3>Encoding motion at two time scales</h3>
+<p>Parallel one-dimensional convolutions read three and five successive displacements at a time. The shorter kernel captures a recent change of pace or direction. The longer kernel also sees the motion leading up to that change. The encoder joins both outputs with current velocity, mean velocity, and acceleration to form a 64-dimensional state for each agent.</p>
+<h3>Generating a different message for each neighbor</h3>
+<p>A shared hypernetwork reads the two agent states, their relative kinematics, and a pooled summary of motion across the scene. It produces a scale <i>γ</i> and a bias <i>β</i> for each feature in the neighbor’s message. Three heads specialize in front, side, and rear interactions. Gaussian weights blend the heads continuously as bearing changes, so a neighbor crossing a sector boundary causes a gradual change in influence.</p>
+<div class="equation" aria-label="The message from j to i equals gamma times the state of j, element by element, plus beta">m<sub>ij</sub> = γ<sub>ij</sub> ⊙ h<sub>j</sub> + β<sub>ij</sub></div>
+<p>The target sums the incoming messages and updates its state. Three rounds of message passing let a neighbor’s own interactions affect the target. Residual connections and layer normalization follow each round.</p>
+<h3>Decoding and training</h3>
+<p>The deterministic decoder predicts one future and learns from the squared position error at each step. The probabilistic decoder uses a conditional variational autoencoder. During training its posterior can see the true future. At test time it draws 20 samples from a prior conditioned on the observed scene and decodes a trajectory from each.</p>
+<p>Training rewards the closest sampled trajectory with a Smooth L1 reconstruction loss. A KL penalty aligns the posterior with the prior. Three auxiliary losses penalize an incorrect destination, a mismatched final heading, and abrupt frame-to-frame changes in velocity.</p>
+<details class="settings"><summary>Training and dataset settings</summary><p>The models use Adam with a learning rate of 0.005, a batch size of 128, and random rotation augmentation. The KL weight increases over the first 50 epochs. Endpoint, final-heading, and smoothness losses have weights of 1.0, 0.5, and 0.1.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Dataset-specific settings"><table><caption class="sr-only">Dataset-specific settings from supplementary Table 1</caption><thead><tr>
+<th scope="col">Setting</th>
+<th scope="col">ETH/UCY</th>
+<th scope="col">SDD</th>
+<th scope="col">NBA</th>
+</tr></thead><tbody>
+<tr><th scope="row">Observed / predicted frames</th><td>8 / 12</td><td>8 / 12</td><td>10 / 20</td></tr>
+<tr><th scope="row">Latent dimensions</th><td>16</td><td>16</td><td>24</td></tr>
+<tr><th scope="row">Maximum neighbors</th><td>8</td><td>8</td><td>10</td></tr>
+<tr><th scope="row">Distance scale σd</th><td>2.0</td><td>5.0</td><td>4.0</td></tr>
+<tr><th scope="row">Dropout</th><td>0.1</td><td>0.1</td><td>0.15</td></tr>
+<tr><th scope="row">Training epochs</th><td>150</td><td>150</td><td>200</td></tr>
+</tbody></table></div>
+</details>
+</div></section>
+
+<section class="section " id="results"><div class="container"><header class="section-head"><h2>Quantitative results</h2></header>
+<p class="lead">ETH/UCY and SDD use 3.2 seconds of observation to forecast 4.8 seconds. NBA uses 2 seconds to forecast up to 4 seconds. Average displacement error (ADE) measures deviation along the path. Final displacement error (FDE) measures the miss at the endpoint. Lower values are better.</p><dl class="score-strip">
+<div><dt>ETH/UCY</dt><dd>0.79 m</dd><small>Lowest average deterministic FDE, down from 0.99 m for RSBG.</small></div>
+<div><dt>Stanford Drone</dt><dd>0.32 m</dd><small>Lowest minADE over the 4.8-second prediction window.</small></div>
+<div><dt>NBA SportVU</dt><dd>0.34</dd><small>Lowest two-second minADE among the reported methods.</small></div>
+</dl><div class="deck " data-deck><div class="deck-controls" hidden><div class="tab-list" aria-label="Benchmark and protocol"><button type="button" id="benchmark-tab-1" aria-controls="benchmark-panel-1">ETH/UCY · single forecast</button><button type="button" id="benchmark-tab-2" aria-controls="benchmark-panel-2">ETH/UCY · best of 20</button><button type="button" id="benchmark-tab-3" aria-controls="benchmark-panel-3">Stanford Drone</button><button type="button" id="benchmark-tab-4" aria-controls="benchmark-panel-4">NBA SportVU</button></div></div>
+<div class="deck-panel" id="benchmark-panel-1"><div class="panel-body"><div class="panel-head"><div><h3>Deterministic pedestrian prediction</h3>
+<p>Average ADE / FDE over five held-out scenes</p></div><strong>0.45 / 0.79 m</strong></div><p>MEDIG has the lowest average displacement and endpoint errors among the reported methods. Its average FDE is 20% lower than RSBG’s 0.99 m. It leads on both metrics in HOTEL, UNIV, ZARA1, and ZARA2. RSBG leads on ETH.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Deterministic pedestrian prediction"><table><caption class="sr-only">Deterministic pedestrian prediction</caption><thead><tr><th scope="col">Method</th><th scope="col">ETH</th><th scope="col">HOTEL</th><th scope="col">UNIV</th><th scope="col">ZARA1</th><th scope="col">ZARA2</th><th scope="col">Avg.</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Social-LSTM</th><td>1.09/2.35</td><td>0.79/1.76</td><td>0.67/1.40</td><td>0.47/1.00</td><td>0.56/1.17</td><td>0.72/1.54</td></tr>
+<tr><th scope="row">Social-GAN</th><td>1.13/2.21</td><td>1.01/2.18</td><td>0.60/1.28</td><td>0.42/0.91</td><td>0.52/1.11</td><td>0.74/1.54</td></tr>
+<tr><th scope="row">Trajectron++</th><td>1.02/2.00</td><td>0.33/0.62</td><td>0.53/1.19</td><td>0.44/0.99</td><td>0.32/0.73</td><td>0.53/1.11</td></tr>
+<tr><th scope="row">RSBG</th><td><strong>0.80</strong>/<strong>1.53</strong></td><td>0.33/0.64</td><td>0.59/1.25</td><td>0.40/0.86</td><td>0.30/0.65</td><td>0.48/0.99</td></tr>
+<tr><th scope="row">TransF</th><td>1.03/2.10</td><td>0.36/0.71</td><td>0.53/1.32</td><td>0.44/1.00</td><td>0.34/0.76</td><td>0.54/1.17</td></tr>
+<tr><th scope="row">MemoNet</th><td>1.00/2.08</td><td>0.35/0.67</td><td>0.55/1.19</td><td>0.46/1.01</td><td>0.37/0.82</td><td>0.55/1.15</td></tr>
+<tr><th scope="row">EQMotion</th><td>0.96/1.92</td><td>0.30/0.58</td><td>0.50/1.10</td><td>0.39/0.86</td><td>0.30/0.68</td><td>0.49/1.03</td></tr>
+<tr class="medig-row"><th scope="row">MEDIG</th><td>0.97/1.54</td><td><strong>0.19</strong>/<strong>0.30</strong></td><td><strong>0.43</strong>/<strong>0.87</strong></td><td><strong>0.30</strong>/<strong>0.56</strong></td><td><strong>0.29</strong>/<strong>0.56</strong></td><td><strong>0.45</strong>/<strong>0.79</strong></td></tr>
+</tbody>
+</table></div></div></div>
+<div class="deck-panel" id="benchmark-panel-2"><div class="panel-body"><div class="panel-head"><div><h3>Multimodal pedestrian prediction</h3>
+<p>Average minADE / minFDE over five held-out scenes</p></div><strong>0.21 / 0.34 m</strong></div><p>MEDIG leads the explicit graph methods on both metrics in every scene. Relative to GroupNet (0.25 / 0.44 m), it lowers average path error by 16% and endpoint error by 23%. Across the broader comparison, both SocialCircle variants reach 0.17 / 0.27 m.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Multimodal pedestrian prediction"><table><caption class="sr-only">Multimodal pedestrian prediction</caption><thead><tr><th scope="col">Method</th><th scope="col">ETH</th><th scope="col">HOTEL</th><th scope="col">UNIV</th><th scope="col">ZARA1</th><th scope="col">ZARA2</th><th scope="col">Avg</th></tr>
+</thead>
+<tbody>
+</tbody><tbody><tr class="group"><th scope="rowgroup" colspan="7">GNN-based methods</th></tr>
+<tr><th scope="row">Vanilla-GCN</th><td>0.74/1.21</td><td>0.30/0.52</td><td>0.55/0.96</td><td>0.53/0.94</td><td>0.40/0.71</td><td>0.50/0.87</td></tr>
+<tr><th scope="row">Social-STGCNN</th><td>0.64/1.11</td><td>0.49/0.85</td><td>0.44/0.79</td><td>0.34/0.53</td><td>0.30/0.48</td><td>0.44/0.75</td></tr>
+<tr><th scope="row">Trajectron++</th><td>0.59/1.14</td><td>0.35/0.66</td><td>0.54/1.13</td><td>0.43/0.83</td><td>0.43/0.85</td><td>0.47/0.92</td></tr>
+<tr><th scope="row">Social-BiGAT</th><td>0.81/1.52</td><td>0.72/1.61</td><td>0.60/1.26</td><td>0.34/0.69</td><td>0.42/0.84</td><td>0.58/1.18</td></tr>
+<tr><th scope="row">STGAT</th><td>1.01/1.75</td><td>0.43/0.80</td><td>0.44/0.91</td><td>0.26/0.45</td><td>0.26/0.57</td><td>0.48/0.90</td></tr>
+<tr><th scope="row">SGCN</th><td>0.63/1.03</td><td>0.32/0.55</td><td>0.37/0.70</td><td>0.29/0.53</td><td>0.25/0.45</td><td>0.37/0.65</td></tr>
+<tr><th scope="row">GroupNet</th><td>0.46/0.73</td><td>0.15/0.25</td><td>0.26/0.49</td><td>0.21/0.39</td><td>0.17/0.33</td><td>0.25/0.44</td></tr>
+<tr class="medig-row"><th scope="row">MEDIG</th><td><strong>0.44</strong>/<strong>0.60</strong></td><td><strong>0.11</strong>/<strong>0.15</strong></td><td><strong>0.22</strong>/<strong>0.41</strong></td><td><strong>0.17</strong>/<strong>0.30</strong></td><td><strong>0.13</strong>/<strong>0.25</strong></td><td><strong>0.21</strong>/<strong>0.34</strong></td></tr></tbody><tbody><tr class="group"><th scope="rowgroup" colspan="7">Beyond explicit-graph methods</th></tr>
+<tr><th scope="row">Social-GAN</th><td>0.87/1.62</td><td>0.67/1.37</td><td>0.76/1.52</td><td>0.35/0.68</td><td>0.42/0.84</td><td>0.61/1.21</td></tr>
+<tr><th scope="row">AgentFormer</th><td>0.45/0.75</td><td>0.14/0.22</td><td>0.25/0.45</td><td>0.18/0.30</td><td>0.14/0.24</td><td>0.23/0.39</td></tr>
+<tr><th scope="row">TUTR</th><td>0.40/0.61</td><td><strong>0.11</strong>/0.18</td><td>0.23/0.42</td><td>0.18/0.34</td><td><strong>0.13</strong>/0.25</td><td>0.21/0.36</td></tr>
+<tr><th scope="row">PECNet</th><td>0.54/0.87</td><td>0.18/0.24</td><td>0.35/0.60</td><td>0.22/0.39</td><td>0.17/0.30</td><td>0.29/0.48</td></tr>
+<tr><th scope="row">MID</th><td>0.39/0.66</td><td>0.13/0.22</td><td>0.22/0.45</td><td><strong>0.17</strong>/0.30</td><td><strong>0.13</strong>/0.27</td><td>0.21/0.38</td></tr>
+<tr><th scope="row">LMTraj</th><td>0.65/1.04</td><td>0.26/0.46</td><td>0.57/1.16</td><td>0.51/1.01</td><td>0.38/0.74</td><td>0.48/0.88</td></tr>
+<tr><th scope="row">EQMotion</th><td>0.40/0.61</td><td>0.12/0.18</td><td>0.23/0.43</td><td>0.18/0.32</td><td><strong>0.13</strong>/0.23</td><td>0.21/0.35</td></tr>
+<tr><th scope="row">LED</th><td>0.39/0.58</td><td><strong>0.11</strong>/0.17</td><td>0.26/0.43</td><td>0.18/<strong>0.26</strong></td><td><strong>0.13</strong>/<strong>0.22</strong></td><td>0.21/0.33</td></tr>
+<tr><th scope="row">V²-Net-SC</th><td><strong>0.25</strong>/<strong>0.37</strong></td><td>0.12/0.15</td><td>0.21/0.35</td><td><strong>0.17</strong>/0.29</td><td><strong>0.13</strong>/<strong>0.22</strong></td><td><strong>0.17</strong>/<strong>0.27</strong></td></tr>
+<tr><th scope="row">E-V²-Net-SC</th><td><strong>0.25</strong>/0.38</td><td>0.12/<strong>0.14</strong></td><td><strong>0.20</strong>/<strong>0.34</strong></td><td>0.18/0.29</td><td><strong>0.13</strong>/<strong>0.22</strong></td><td><strong>0.17</strong>/<strong>0.27</strong></td></tr>
+<tr class="medig-row"><th scope="row">MEDIG</th><td>0.44/0.60</td><td><strong>0.11</strong>/0.15</td><td>0.22/0.41</td><td><strong>0.17</strong>/0.30</td><td><strong>0.13</strong>/0.25</td><td>0.21/0.34</td></tr>
+</tbody>
+</table></div></div></div>
+<div class="deck-panel" id="benchmark-panel-3"><div class="panel-body"><div class="panel-head"><div><h3>Forecasting on the Stanford Drone Dataset</h3>
+<p>Lowest reported minADE at 4.8 seconds</p></div><strong>0.32 m</strong></div><p>Across crowded aerial scenes, MEDIG has the lowest average path error. The endpoint ranking differs. E-V²-Net-SC has the lowest minFDE at 0.52 m, compared with 0.62 m for MEDIG. SDD uses the TrajNet split and world-coordinate meters.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Forecasting on the Stanford Drone Dataset"><table><caption class="sr-only">Forecasting on the Stanford Drone Dataset</caption><thead><tr><th scope="col">Method</th><th scope="col">minADE ↓</th><th scope="col">minFDE ↓</th><th scope="col">Avg. ↓</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">FLEAM</th><td>0.67</td><td>1.28</td><td>0.98</td></tr>
+<tr><th scope="row">MemoNet</th><td>0.45</td><td>0.64</td><td>0.55</td></tr>
+<tr><th scope="row">MANTRA</th><td>0.49</td><td>0.62</td><td>0.56</td></tr>
+<tr><th scope="row">BiTrap</th><td>0.46</td><td>0.59</td><td>0.53</td></tr>
+<tr><th scope="row">MID</th><td>0.38</td><td>0.73</td><td>0.56</td></tr>
+<tr><th scope="row">V²-Net-SC</th><td>0.34</td><td>0.53</td><td>0.44</td></tr>
+<tr><th scope="row">E-V²-Net-SC</th><td>0.33</td><td><strong>0.52</strong></td><td><strong>0.43</strong></td></tr>
+<tr class="medig-row"><th scope="row">MEDIG</th><td><strong>0.32</strong></td><td>0.62</td><td>0.47</td></tr>
+</tbody>
+</table></div></div></div>
+<div class="deck-panel" id="benchmark-panel-4"><div class="panel-body"><div class="panel-head"><div><h3>Predicting coordinated play</h3>
+<p>Lowest reported minADE at two seconds</p></div><strong>0.34</strong></div><p>MEDIG ranks in the top two for both metrics at every reported horizon. At two seconds it reaches 0.34 minADE against LED’s 0.37. At four seconds LED leads at 0.81 / 1.10, followed by MEDIG at 0.84 / 1.16. NBA uses court-normalized coordinates.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Predicting coordinated play"><table><caption class="sr-only">Predicting coordinated play</caption><thead><tr><th scope="col">Method</th><th scope="col">1.0 s</th><th scope="col">2.0 s</th><th scope="col">3.0 s</th><th scope="col">4.0 s</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Social-GAN</th><td>0.41/0.62</td><td>0.81/1.32</td><td>1.19/1.94</td><td>1.59/2.41</td></tr>
+<tr><th scope="row">PECNet</th><td>0.40/0.71</td><td>0.83/1.61</td><td>1.27/2.44</td><td>1.69/2.95</td></tr>
+<tr><th scope="row">NPSN</th><td>0.35/0.58</td><td>0.68/1.23</td><td>1.01/1.76</td><td>1.31/1.79</td></tr>
+<tr><th scope="row">MemoNet</th><td>0.38/0.56</td><td>0.71/1.14</td><td>1.00/1.57</td><td>1.25/1.47</td></tr>
+<tr><th scope="row">STAR</th><td>0.43/0.66</td><td>0.75/1.24</td><td>1.03/1.51</td><td>1.13/2.01</td></tr>
+<tr><th scope="row">GroupNet</th><td>0.26/0.34</td><td>0.49/0.70</td><td>0.73/1.02</td><td>0.96/1.30</td></tr>
+<tr><th scope="row">MID</th><td>0.28/0.37</td><td>0.51/0.72</td><td>0.71/0.98</td><td>0.96/1.27</td></tr>
+<tr><th scope="row">V²-Net-SC</th><td>—</td><td>0.67/0.92</td><td>—</td><td>1.22/1.51</td></tr>
+<tr><th scope="row">E-V²-Net-SC</th><td>—</td><td>0.67/0.90</td><td>—</td><td>1.18/1.46</td></tr>
+<tr><th scope="row">LED</th><td><strong>0.18</strong>/<strong>0.27</strong></td><td>0.37/<strong>0.56</strong></td><td><strong>0.58</strong>/<strong>0.84</strong></td><td><strong>0.81</strong>/<strong>1.10</strong></td></tr>
+<tr class="medig-row"><th scope="row">MEDIG</th><td>0.20/0.31</td><td><strong>0.34</strong>/0.62</td><td>0.59/0.96</td><td>0.84/1.16</td></tr>
+</tbody>
+</table></div></div></div></div><p class="footnote">Bold numbers mark the lowest error for each metric within its comparison group, including ties. For probabilistic forecasts, minADE and minFDE take the lowest error among 20 samples for each metric. Each ETH/UCY column is one leave-one-scene-out test. “Avg.” is the mean over the five scenes.</p>
+<h3>How much computation does it take?</h3>
+<p>MEDIG uses <strong>160,000 parameters and 32.9 million FLOPs</strong>. E-V²-Net-SC uses 1.99 million parameters and 393.7 million FLOPs, roughly twelve times as much on both measures. On ETH/UCY, MEDIG runs in 3.15 ms per forward pass and trains in 0.52 seconds per epoch. TUTR has the lowest latency at 1.66 ms, while MEDIG has the shortest training epoch.</p><figure class="plate"><a class="zoom" href="assets/efficiency.webp" title="View full-size figure"><img src="assets/efficiency.webp" alt="Parameter count versus inference latency for eight models. MEDIG sits at 0.16 million parameters and 3.15 milliseconds. TUTR is faster and uses 0.44 million parameters." width="1530" height="620" loading="lazy"></a><figcaption>Lower and farther left means fewer milliseconds and fewer parameters. Each point is one model, plotted on logarithmic axes using the model-efficiency measurements below.</figcaption></figure><details><summary>All efficiency measurements</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Efficiency across eight models"><table><caption class="sr-only">Efficiency across eight models</caption><thead><tr><th scope="col">Method</th><th scope="col">Params (M)</th><th scope="col">FLOPs</th><th scope="col">Latency (ms)</th><th scope="col">Epoch Time (s)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">AgentFormer</th><td>7.09</td><td>114.7G</td><td>47.39</td><td>333.3</td></tr>
+<tr><th scope="row">EQMotion</th><td>3.03</td><td>419.2M</td><td>28.6</td><td>31.3</td></tr>
+<tr><th scope="row">TUTR</th><td>0.44</td><td>424.3M</td><td>1.66</td><td>3.3</td></tr>
+<tr><th scope="row">MID</th><td>9.65</td><td>3762.5G</td><td>187.0</td><td>210.1</td></tr>
+<tr><th scope="row">PECNet</th><td>2.10</td><td>621.2M</td><td>10.76</td><td>3.2</td></tr>
+<tr><th scope="row">LED</th><td>10.87</td><td>97.4G</td><td>28.98</td><td>29.8</td></tr>
+<tr><th scope="row">E-V²-Net-SC</th><td>1.99</td><td>393.7M</td><td>7.39</td><td>2.94</td></tr>
+<tr class="medig-row"><th scope="row">MEDIG</th><td>0.16</td><td>32.9M</td><td>3.15</td><td>0.52</td></tr>
+</tbody>
+</table></div><p class="footnote">Latency and epoch time were measured on ETH/UCY. The forward-pass latency uses batch size 8.</p></details>
+</div></section>
+
+<section class="section " id="analysis"><div class="container"><header class="section-head"><h2>How does the model weight an interaction?</h2></header>
+<p class="lead">The graph determines which pedestrians can exchange information. The learned kernel determines how strongly a particular neighbor contributes. The supplement tests that distinction in four neighborhoods, and measures the response to each motion cue across the five ETH/UCY test sets.</p>
+<h3>Where influence falls around a pedestrian</h3>
+<p>Read each example from left to right. In the first plot the black arrow is the target’s heading. The polar plot shows the learned angular response. The bars sum the influence in three sectors for interpretation. The model itself uses a continuous bearing angle.</p>
+<div class="deck compact" data-deck><div class="deck-controls" hidden><div class="tab-list" aria-label="Neighborhood"><button type="button" id="direction-tab-1" aria-controls="direction-panel-1">Lateral neighbors</button><button type="button" id="direction-tab-2" aria-controls="direction-panel-2">Side and rear</button><button type="button" id="direction-tab-3" aria-controls="direction-panel-3">Front and side</button><button type="button" id="direction-tab-4" aria-controls="direction-panel-4">Surrounding crowd</button></div></div>
+<div class="deck-panel" id="direction-panel-1"><a class="zoom" href="assets/anisotropy_1.webp" title="View full-size figure"><img src="assets/anisotropy_1.webp" alt="Lateral neighbors. Three plots show relative positions, angular response, and sector influence." width="1280" height="484" loading="lazy"></a><p class="panel-caption">With only a few neighbors nearly perpendicular to the target’s heading, most influence falls in the side sector. The smooth kernel also assigns some weight to adjacent sectors.</p></div>
+<div class="deck-panel" id="direction-panel-2"><a class="zoom" href="assets/anisotropy_2.webp" title="View full-size figure"><img src="assets/anisotropy_2.webp" alt="Side and rear. Three plots show relative positions, angular response, and sector influence." width="1280" height="484" loading="lazy"></a><p class="panel-caption">The two agents to the right dominate the lateral response. Neighbors behind the target also contribute to the rear sector.</p></div>
+<div class="deck-panel" id="direction-panel-3"><a class="zoom" href="assets/anisotropy_4.webp" title="View full-size figure"><img src="assets/anisotropy_4.webp" alt="Front and side. Three plots show relative positions, angular response, and sector influence." width="1280" height="484" loading="lazy"></a><p class="panel-caption">Adding agents ahead of the target expands the response forward. The side sector still carries the largest share of influence in this scene.</p></div>
+<div class="deck-panel" id="direction-panel-4"><a class="zoom" href="assets/anisotropy_5.webp" title="View full-size figure"><img src="assets/anisotropy_5.webp" alt="Surrounding crowd. Three plots show relative positions, angular response, and sector influence." width="1280" height="484" loading="lazy"></a><p class="panel-caption">With neighbors on all sides, the polar response broadens. Lateral influence remains largest even though all three sectors contribute.</p></div></div>
+<h3>What the hypernetwork learns from motion</h3>
+<p>The strongest change occurs as the time to closest approach shrinks. Both the scale and bias of the message increase. Approaching pairs also elicit a stronger response than pairs moving apart. Distance alone produces a milder attenuation. Opposing headings receive larger modulation than near-parallel motion.</p><figure class="plate"><a class="zoom" href="assets/www_final.webp" title="View full-size figure"><img src="assets/www_final.webp" alt="Four plots of FiLM coefficient norms against distance, radial velocity, inverse time to closest approach, and motion alignment across ETH/UCY." width="1426" height="1103" loading="lazy"></a><figcaption>Blue is the mean scale coefficient γ. Dashed orange is the mean bias β. The shaded regions give 95% confidence intervals. The bottom-left panel shows the increase as an encounter becomes more imminent.</figcaption></figure>
+<h3>Why an edge persists from one frame to the next</h3>
+<p>MEDIG smooths the interaction score across frames. With the ETH/UCY defaults, an edge activates at 0.5 and remains active down to 0.2. The gap between these thresholds, called hysteresis, lets a brief slowdown or noisy velocity estimate pass without disconnecting the pair. Each pedestrian retains up to eight neighbors.</p><figure class="plate"><a class="zoom" href="assets/temporal.webp" title="View full-size figure"><img src="assets/temporal.webp" alt="Four consecutive frames of a pedestrian graph. Blue lines show persistent edges and dashed lines indicate removed edges." width="1280" height="478" loading="lazy"></a><figcaption>Follow the same group from frame t to t + 3. Some connections persist as the people move together, while weaker links drop out.</figcaption></figure><p>Across ETH/UCY, adding hysteresis raises edge overlap between consecutive frames from <strong>0.89 to 0.93</strong> and extends mean edge lifetime from <strong>4.7 to 5.3 frames</strong>. Mean density also falls from 0.31 to 0.29. A distance-only proximity graph has the most persistent edges, but its forecast error is higher in the graph ablation below.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Temporal consistency over the eight observed ETH/UCY frames"><table><caption class="sr-only">Temporal consistency over the eight observed ETH/UCY frames</caption><thead><tr><th scope="col">Interaction graph</th><th scope="col">Edge density</th><th scope="col">Frame-to-frame Jaccard</th><th scope="col">Lifetime (frames)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Proximity</th><td>0.32</td><td>0.97</td><td>5.7</td></tr>
+<tr><th scope="row">MEDIG (single threshold)</th><td>0.31</td><td>0.89</td><td>4.7</td></tr>
+<tr class="medig-row"><th scope="row">MEDIG (hysteresis)</th><td>0.29</td><td>0.93</td><td>5.3</td></tr>
+</tbody>
+</table></div><p class="footnote">Jaccard is the number of edges shared by successive frames divided by the number present in either frame.</p>
+</div></section>
+
+<section class="section " id="ablations"><div class="container"><header class="section-head"><h2>What accounts for the gains?</h2></header>
+<div class="deck " data-deck><div class="deck-controls" hidden><div class="tab-list" aria-label="Experiment"><button type="button" id="ablation-tab-1" aria-controls="ablation-panel-1">Graph construction</button><button type="button" id="ablation-tab-2" aria-controls="ablation-panel-2">Model components</button><button type="button" id="ablation-tab-3" aria-controls="ablation-panel-3">Physical plausibility</button></div></div>
+<div class="deck-panel" id="ablation-panel-1"><div class="panel-body"><h3>Which graph should carry the messages?</h3>
+<p>MEDIG keeps 75.7 of the 264.0 average edges in a fully connected graph, a <strong>71% reduction</strong>. Its error falls from 0.32 / 0.46 to 0.21 / 0.34. The attention graph keeps 155.0 edges and reaches 0.24 / 0.38.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Graph construction ablation on ETH/UCY"><table><caption class="sr-only">Graph construction ablation on ETH/UCY</caption><thead><tr><th scope="col">Graph</th><th scope="col">ADE / FDE</th><th scope="col">Mean edges</th><th scope="col">Edge density</th><th scope="col">Runtime (s)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Full Graph</th><td>0.32/0.46</td><td>264.0</td><td>1.00</td><td>0.026</td></tr>
+<tr><th scope="row">Proximity Graph</th><td>0.37/0.58</td><td>84.9</td><td>0.32</td><td>0.025</td></tr>
+<tr><th scope="row">Attention Graph</th><td>0.24/0.38</td><td>155.0</td><td>0.59</td><td>0.031</td></tr>
+<tr class="medig-row"><th scope="row">MEDIG</th><td>0.21/0.34</td><td>75.7</td><td>0.29</td><td>0.027</td></tr>
+</tbody>
+</table></div><p class="footnote">These timings include graph construction at batch size 1. At this size the full graph and MEDIG take 26 and 27 ms respectively. The separate model-efficiency comparison uses batch size 8.</p></div></div>
+<div class="deck-panel" id="ablation-panel-2"><div class="panel-body"><h3>Which components improve the forecast?</h3>
+<p>The full combination gives 0.21 / 0.34 minADE / minFDE. Removing kinematic conditioning raises the errors to 0.33 / 0.51. Removing FiLM gives 0.32 / 0.49, removing directional kernels gives 0.27 / 0.44, and removing the global scene gate gives 0.26 / 0.40.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Component ablations on ETH/UCY"><table><caption class="sr-only">Component ablations on ETH/UCY</caption><thead><tr><th scope="col">Kinematics</th><th scope="col">Anisotropy</th><th scope="col">Scene gate</th><th scope="col">FiLM</th><th scope="col">minADE</th><th scope="col">minFDE</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></th><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td>0.74</td><td>1.21</td></tr>
+<tr><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td>0.50</td><td>0.87</td></tr>
+<tr><th scope="row"><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></th><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td>0.55</td><td>0.80</td></tr>
+<tr><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td>0.46</td><td>0.75</td></tr>
+<tr><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td>0.34</td><td>0.50</td></tr>
+<tr><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td>0.34</td><td>0.52</td></tr>
+<tr><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td>0.32</td><td>0.49</td></tr>
+<tr><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td>0.27</td><td>0.44</td></tr>
+<tr><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td>0.26</td><td>0.40</td></tr>
+<tr><th scope="row"><span aria-hidden="true">−</span><span class="sr-only">Omitted</span></th><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td>0.33</td><td>0.51</td></tr>
+<tr class="medig-row"><th scope="row"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></th><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td>0.21</td><td>0.34</td></tr>
+</tbody>
+</table></div><p class="footnote">A check marks an active component. A dash marks an omitted component.</p></div></div>
+<div class="deck-panel" id="ablation-panel-3"><div class="panel-body"><h3>Do predicted changes in speed resemble real motion?</h3>
+<p>Two paths can finish equally close to the destination while changing speed very differently. The supplement measures the Wasserstein-1 distance between predicted and true acceleration and jerk distributions. Jerk measures how quickly acceleration changes.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ETH/UCY physical plausibility, Wasserstein-1 distance"><table><caption class="sr-only">ETH/UCY physical plausibility, Wasserstein-1 distance</caption><thead><tr><th scope="col">Model</th><th scope="col">Acceleration (m/s²) ↓</th><th scope="col">Jerk (m/s³) ↓</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Without kinematic conditioning</th><td>0.297</td><td>1.311</td></tr>
+<tr><th scope="row">Without smoothness loss</th><td>0.540</td><td>2.477</td></tr>
+<tr class="medig-row"><th scope="row">Full MEDIG</th><td>0.228</td><td>0.996</td></tr>
+</tbody>
+</table></div><p class="footnote">Lower values indicate a closer distributional match. The results average three seeds. Removing the smoothness loss raises the jerk distance from 0.996 to 2.477.</p></div></div></div>
+</div></section>
+
+<section class="section " id="qualitative"><div class="container"><header class="section-head"><h2>Reading the predicted trajectories</h2></header>
+<p class="lead">In the original ETH/UCY plots, blue marks observed positions, green the true future, and red the prediction. Following, avoidance, and merging produce recognizable patterns. Abrupt turns and occlusion expose the limits of inferring intent from a short history.</p>
+<div class="deck compact" data-deck><div class="deck-controls" hidden><div class="tab-list" aria-label="Examples"><button type="button" id="predictions-tab-1" aria-controls="predictions-panel-1">Successful predictions</button><button type="button" id="predictions-tab-2" aria-controls="predictions-panel-2">Failure cases</button></div></div>
+<div class="deck-panel" id="predictions-panel-1"><div class="examples"><figure><a class="zoom" href="assets/following.webp" title="View full-size figure"><img src="assets/following.webp" alt="The forecast follows a pair of roughly parallel tracks." width="1200" height="497" loading="lazy"></a><figcaption><strong>Following behavior</strong><span>The forecast follows a pair of roughly parallel tracks.</span></figcaption></figure><figure><a class="zoom" href="assets/avoidance.webp" title="View full-size figure"><img src="assets/avoidance.webp" alt="Predicted paths bend as neighboring pedestrians pass." width="1100" height="639" loading="lazy"></a><figcaption><strong>Avoidance maneuver</strong><span>Predicted paths bend as neighboring pedestrians pass.</span></figcaption></figure><figure><a class="zoom" href="assets/group.webp" title="View full-size figure"><img src="assets/group.webp" alt="Several paths converge into a common flow." width="1100" height="639" loading="lazy"></a><figcaption><strong>Group merging</strong><span>Several paths converge into a common flow.</span></figcaption></figure><figure><a class="zoom" href="assets/smooth.webp" title="View full-size figure"><img src="assets/smooth.webp" alt="The forecasts closely track two steadily moving pedestrians." width="1200" height="697" loading="lazy"></a><figcaption><strong>Smooth trajectory</strong><span>The forecasts closely track two steadily moving pedestrians.</span></figcaption></figure></div></div>
+<div class="deck-panel" id="predictions-panel-2"><div class="examples"><figure><a class="zoom" href="assets/abrupt.webp" title="View full-size figure"><img src="assets/abrupt.webp" alt="A pedestrian turns after the observation window. The forecast continues along the previous heading." width="1100" height="639" loading="lazy"></a><figcaption><strong>Abrupt direction change</strong><span>A pedestrian turns after the observation window. The forecast continues along the previous heading.</span></figcaption></figure><figure><a class="zoom" href="assets/interaction.webp" title="View full-size figure"><img src="assets/interaction.webp" alt="The forecast responds late to a change in a neighboring pedestrian’s path." width="1200" height="579" loading="lazy"></a><figcaption><strong>Late interaction response</strong><span>The forecast responds late to a change in a neighboring pedestrian’s path.</span></figcaption></figure><figure><a class="zoom" href="assets/crowd_error.webp" title="View full-size figure"><img src="assets/crowd_error.webp" alt="In a crowded scene, overlapping tracks make the future path ambiguous." width="1200" height="697" loading="lazy"></a><figcaption><strong>Occlusion-induced error</strong><span>In a crowded scene, overlapping tracks make the future path ambiguous.</span></figcaption></figure></div></div></div>
+<section id="nba-plays" aria-labelledby="nba-title">
+<h3 id="nba-title">Predicting an NBA play</h3>
+<p>Each example starts with two seconds of motion from ten players and the ball. Compare the next four seconds predicted by LED and MEDIG with what happened on the court.</p>
+<figure class="showcase"><div class="deck compact" data-deck><div class="deck-controls" hidden><div class="tab-list" aria-label="Play"><button type="button" id="nba-tab-1" aria-controls="nba-panel-1">Play 1</button><button type="button" id="nba-tab-2" aria-controls="nba-panel-2">Play 2</button><button type="button" id="nba-tab-3" aria-controls="nba-panel-3">Play 3</button><button type="button" id="nba-tab-4" aria-controls="nba-panel-4">Play 4</button><button type="button" id="nba-tab-5" aria-controls="nba-panel-5">Play 5</button><button type="button" id="nba-tab-6" aria-controls="nba-panel-6">Play 6</button></div></div>
+<div class="deck-panel" id="nba-panel-1"><div class="courts"><div class="court"><strong>LED</strong><a class="zoom" href="assets/nba-1-led.webp" title="View full-size figure"><img src="assets/nba-1-led.webp" alt="LED for NBA play 1, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>MEDIG</strong><a class="zoom" href="assets/nba-1-medig.webp" title="View full-size figure"><img src="assets/nba-1-medig.webp" alt="MEDIG for NBA play 1, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>Ground truth</strong><a class="zoom" href="assets/nba-1-gt.webp" title="View full-size figure"><img src="assets/nba-1-gt.webp" alt="Ground truth for NBA play 1, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div></div></div>
+<div class="deck-panel" id="nba-panel-2"><div class="courts"><div class="court"><strong>LED</strong><a class="zoom" href="assets/nba-2-led.webp" title="View full-size figure"><img src="assets/nba-2-led.webp" alt="LED for NBA play 2, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>MEDIG</strong><a class="zoom" href="assets/nba-2-medig.webp" title="View full-size figure"><img src="assets/nba-2-medig.webp" alt="MEDIG for NBA play 2, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>Ground truth</strong><a class="zoom" href="assets/nba-2-gt.webp" title="View full-size figure"><img src="assets/nba-2-gt.webp" alt="Ground truth for NBA play 2, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div></div></div>
+<div class="deck-panel" id="nba-panel-3"><div class="courts"><div class="court"><strong>LED</strong><a class="zoom" href="assets/nba-3-led.webp" title="View full-size figure"><img src="assets/nba-3-led.webp" alt="LED for NBA play 3, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>MEDIG</strong><a class="zoom" href="assets/nba-3-medig.webp" title="View full-size figure"><img src="assets/nba-3-medig.webp" alt="MEDIG for NBA play 3, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>Ground truth</strong><a class="zoom" href="assets/nba-3-gt.webp" title="View full-size figure"><img src="assets/nba-3-gt.webp" alt="Ground truth for NBA play 3, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div></div></div>
+<div class="deck-panel" id="nba-panel-4"><div class="courts"><div class="court"><strong>LED</strong><a class="zoom" href="assets/nba-4-led.webp" title="View full-size figure"><img src="assets/nba-4-led.webp" alt="LED for NBA play 4, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>MEDIG</strong><a class="zoom" href="assets/nba-4-medig.webp" title="View full-size figure"><img src="assets/nba-4-medig.webp" alt="MEDIG for NBA play 4, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>Ground truth</strong><a class="zoom" href="assets/nba-4-gt.webp" title="View full-size figure"><img src="assets/nba-4-gt.webp" alt="Ground truth for NBA play 4, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div></div></div>
+<div class="deck-panel" id="nba-panel-5"><div class="courts"><div class="court"><strong>LED</strong><a class="zoom" href="assets/nba-5-led.webp" title="View full-size figure"><img src="assets/nba-5-led.webp" alt="LED for NBA play 5, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>MEDIG</strong><a class="zoom" href="assets/nba-5-medig.webp" title="View full-size figure"><img src="assets/nba-5-medig.webp" alt="MEDIG for NBA play 5, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>Ground truth</strong><a class="zoom" href="assets/nba-5-gt.webp" title="View full-size figure"><img src="assets/nba-5-gt.webp" alt="Ground truth for NBA play 5, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div></div></div>
+<div class="deck-panel" id="nba-panel-6"><div class="courts"><div class="court"><strong>LED</strong><a class="zoom" href="assets/nba-6-led.webp" title="View full-size figure"><img src="assets/nba-6-led.webp" alt="LED for NBA play 6, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>MEDIG</strong><a class="zoom" href="assets/nba-6-medig.webp" title="View full-size figure"><img src="assets/nba-6-medig.webp" alt="MEDIG for NBA play 6, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div><div class="court"><strong>Ground truth</strong><a class="zoom" href="assets/nba-6-gt.webp" title="View full-size figure"><img src="assets/nba-6-gt.webp" alt="Ground truth for NBA play 6, showing paths of both teams and the ball." width="850" height="452" loading="lazy"></a></div></div></div></div><figcaption class="play-caption"><div class="legend"><span class="past">Past path</span><span class="team-a">Team A</span><span class="team-b">Team B</span><span class="ball">Ball</span><span class="truth">True future</span></div><p>Each forecast shows the best of 20 samples for that play. Dashed lines trace the actual future paths.</p></figcaption></figure>
+</section>
+
+</div></section>
+
+<section class="section" id="citation"><div class="container"><div class="bib-head"><h2>BibTeX</h2><div><a href="files/medig.bib" download><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg> Download</a><button id="copy" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> <span>Copy</span></button></div></div>
+<pre><code id="bibtex">@inproceedings{shebly2026medig,
+  title     = {Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory Prediction},
+  author    = {Shebly, Amirreza M. and Sarhangzadeh, Mohammad and Oner, Doruk},
+  booktitle = {Asian Conference on Computer Vision (ACCV)},
+  year      = {2026}
+}</code></pre><span class="sr-only" id="copy-status" role="status"></span></div></section>
+</main><footer><div class="container"><a href="https://neuravisionlab.com/"><img src="assets/mark-white.png" width="27" height="27" alt="">NeuraVision Research Lab</a><a href="https://neuravisionlab.com/publications.html">Lab publications <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></footer></body></html>
