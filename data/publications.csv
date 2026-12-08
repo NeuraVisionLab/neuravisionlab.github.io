@@ -1,6 +1,6 @@
 order,year,title,authors,venue,venue_type,venue_short,venue_url,project page,arxiv,code,bibtex,status,tags
 1,2027,PAMR: Precedence-Aware Mode Repair for Multimodal Trajectory Forecasting,"Amirreza M. Shebly, Ehsan Garaaghaji, and Doruk Öner","IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2027",conference,WACV,,,,,,,motion
-2,2026,Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory Prediction,"Amirreza M. Shebly, Mohammad Sarhangzadeh, Doruk Öner","Asian Conference on Computer Vision (ACCV), 2026",conference,ACCV,,https://neuravisionlab.com/MEDIG-ACCV/,https://arxiv.org/abs/2611.41838,,,ORAL,motion
+2,2026,Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory Prediction,"Amirreza M. Shebly, Mohammad Sarhangzadeh, Doruk Öner","Asian Conference on Computer Vision (ACCV), 2026",conference,ACCV,,,,,,ORAL,motion
 3,2026,Stochastic Nonlinearities Improve Uncertainty Estimation,"Mohammad Sarhangzadeh, Amirreza M. Shebly, and Doruk Öner","British Machine Vision Conference (BMVC), 2026",conference,BMVC,,https://neuravisionlab.com/Stochastic-Activations-BMVC/,https://arxiv.org/abs/2610.29875,https://github.com/NeuraVisionLab/Stochastic-Activations-BMVC,"@inproceedings{sarhangzadeh2026stochastic,
   title     = {Stochastic Nonlinearities Improve Uncertainty Estimation},
   author    = {Sarhangzadeh, Mohammad and Shebly, Amirreza M. and Oner, Doruk},
